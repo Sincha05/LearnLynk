@@ -1,0 +1,7 @@
+To implement application fee payments, I would first create a Stripe Checkout Session on the backend using the Stripe SDK, passing amount, currency, and the user’s application_id as metadata.
+I would store a new record in a payment_requests table with status = "pending" and link it to the application.
+Once the session is created, I return the Checkout URL to the frontend and redirect the user.
+Stripe will then send webhook events (like checkout.session.completed).
+In the webhook handler, I verify the signature, extract the application_id from metadata, and mark the payment_request as "paid" in Supabase.
+After successful payment, I update the corresponding application status (e.g., "fee_paid") or add a timeline entry.
+This ensures payments are secure, trackable, idempotent, and auditable end-to-end.
